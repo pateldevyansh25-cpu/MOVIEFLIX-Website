@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOVIEFLIX OTT Platform</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0b0b0b;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 999;
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.95), rgba(0,0,0,0.2));
+      transition: 0.3s;
+    }
+
+    nav.scrolled {
+      background: rgba(0,0,0,0.95);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: 800;
+      color: #e50914;
+      letter-spacing: 2px;
+    }
+
+    .nav-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .welcome-text {
+      color: #ddd;
+      font-size: 0.95rem;
+      margin-right: 8px;
+    }
+
+    .logout-btn {
+      background: #e50914;
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: 0.3s ease;
+    }
+
+    .logout-btn:hover {
+      background: #ff1f2d;
+      transform: scale(1.04);
+    }
+
+    .nav-controls input,
+    .nav-controls select {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      background: rgba(255,255,255,0.12);
+      color: white;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-controls input::placeholder {
+      color: #ddd;
+    }
+
+    .nav-controls select option {
+      color: black;
+    }
+
+    .subscription-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.plan {
+  background: #141414;
+  padding: 25px;
+  border-radius: 15px;
+  width: 260px;
+  text-align: center;
+  transition: 0.3s;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.plan:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(229,9,20,0.3);
+}
+
+.plan h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.price {
+  font-size: 1.3rem;
+  color: #e50914;
+  margin-bottom: 15px;
+}
+
+.plan ul {
+  list-style: none;
+  margin-bottom: 15px;
+  color: #ccc;
+}
+
+.plan li {
+  margin: 8px 0;
+}
+
+.plan button {
+  background: #e50914;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+    .hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 0 60px;
+      overflow: hidden;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(0,0,0,0.88), rgba(0,0,0,0.3)),
+                  linear-gradient(to top, rgba(11,11,11,1), rgba(11,11,11,0.2));
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 650px;
+      animation: fadeUp 1s ease;
+    }
+
+    .hero-content h1 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      line-height: 1.1;
+      text-shadow: 0 6px 30px rgba(0,0,0,0.5);
+    }
+
+    .hero-content p {
+      color: #ddd;
+      line-height: 1.8;
+      margin-bottom: 25px;
+      font-size: 1.1rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .hero-buttons button {
+      border: none;
+      padding: 14px 26px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .play-btn {
+      background: white;
+      color: black;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(255,255,255,0.25);
+    }
+
+    .info-btn {
+      background: rgba(255,255,255,0.18);
+      color: white;
+      backdrop-filter: blur(8px);
+    }
+
+    .info-btn:hover {
+      transform: scale(1.05);
+      background: rgba(255,255,255,0.28);
+    }
+
+    .section {
+      padding: 30px 40px 10px;
+    }
+
+    .section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 18px;
+      color: #fff;
+    }
+
+    .movie-row {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scroll-behavior: smooth;
+    }
+
+    .movie-row::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .movie-row::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 10px;
+    }
+
+    .movie-card {
+      min-width: 240px;
+      max-width: 240px;
+      background: #141414;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      cursor: pointer;
+      animation: cardReveal 0.8s ease forwards;
+      opacity: 0;
+      transform: translateY(25px);
+    }
+
+    .movie-card:hover {
+      transform: translateY(-10px) scale(1.04);
+      box-shadow: 0 18px 40px rgba(229, 9, 20, 0.22);
+    }
+
+    .movie-card img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+
+    .movie-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .movie-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.15));
+      opacity: 0;
+      transition: 0.35s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+    }
+
+    .movie-card:hover .movie-overlay {
+      opacity: 1;
+    }
+
+    .movie-details {
+      width: 100%;
+      transform: translateY(20px);
+      transition: 0.35s ease;
+    }
+
+    .movie-card:hover .movie-details {
+      transform: translateY(0);
+    }
+
+    .movie-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .movie-meta {
+      color: #c9c9c9;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .movie-rating {
+      color: #facc15;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .movie-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .movie-actions button {
+      border: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .episode-btn {
+    margin: 5px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    }
+
+    .episode-btn:hover {
+    background: rgba(255,255,255,0.3);
+    }
+
+    .watch-btn {
+      background: #e50914;
+      color: white;
+    }
+
+    .watch-btn:hover {
+      background: #ff1f2d;
+      transform: scale(1.05);
+    }
+
+    .list-btn {
+      background: rgba(255,255,255,0.16);
+      color: white;
+    }
+
+    .list-btn:hover {
+      background: rgba(255,255,255,0.28);
+      transform: scale(1.05);
+    }
+
+    .search-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 900px;
+      background: #111827;
+      border-radius: 18px;
+      overflow: hidden;
+      animation: zoomIn 0.35s ease;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.6);
+    }
+
+    .modal-banner {
+      height: 320px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .modal-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, #111827, rgba(0,0,0,0.2));
+    }
+
+    .modal-body {
+      padding: 25px;
+      margin-top: -35px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .modal-body h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-body p {
+      color: #d1d5db;
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .modal-buttons button,
+    .modal-buttons a {
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .modal-watch {
+      background: #e50914;
+      color: white;
+    }
+
+    .modal-watch:hover {
+      background: #ff1f2d;
+      transform: scale(1.05);
+    }
+
+    .modal-close {
+      background: rgba(255,255,255,0.15);
+      color: white;
+    }
+
+    .modal-close:hover {
+      background: rgba(255,255,255,0.28);
+      transform: scale(1.05);
+    }
+
+    .empty-message {
+      color: #9ca3af;
+      padding: 20px 0;
+      font-size: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      color: #9ca3af;
+      padding: 30px;
+      margin-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(35px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes zoomIn {
+      from {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes cardReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .hero {
+        padding: 0 25px;
+      }
+
+      .hero-content h1 {
+        font-size: 2.8rem;
+      }
+
+      .section {
+        padding: 25px 20px 10px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        height: 90vh;
+      }
+
+      .hero-content h1 {
+        font-size: 2.1rem;
+      }
+
+      .hero-content p {
+        font-size: 0.95rem;
+      }
+
+      .nav-controls {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .nav-controls input,
+      .nav-controls select {
+        width: 100%;
+      }
+
+      .movie-card {
+        min-width: 180px;
+        max-width: 180px;
+      }
+
+      .movie-card img {
+        height: 260px;
+      }
+
+      .modal-banner {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="logo">MOVIEFLIX</div>
+
+    <div class="nav-controls">
+      <span class="welcome-text" id="welcomeUser">Welcome</span>
+      <input type="text" id="searchInput" placeholder="Search movies..." />
+      <select id="genreFilter">
+        <option value="All">All Genres</option>
+        <option value="Action">Action</option>
+        <option value="Sci-Fi">Sci-Fi</option>
+        <option value="Drama">Drama</option>
+        <option value="Thriller">Thriller</option>
+        <option value="Comedy">Comedy</option>
+        <option value="Adventure">Adventure</option>
+      </select>
+      <button class="logout-btn" onclick="logoutUser()">Logout</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1600&q=80')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1600&q=80')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1600&q=80')"></div>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <h1>Unlimited Movies, Shows & Entertainment</h1>
+      <p>
+        Experience a Netflix / Amazon Prime style OTT platform with trending movies,
+        premium UI and smooth interaction.
+      </p>
+      <div class="hero-buttons">
+        <button class="play-btn" onclick="openMovieByTitle('Interstellar')">▶ Watch Now</button>
+        <button class="info-btn" onclick="scrollToSection('trendingSection')">ℹ Explore</button>
+      </div>
+    </div>
+  </section>
+
+  
+</section>
+
+  <section class="section">
+    <h2>🔍 Search Results</h2>
+    <div class="search-results" id="searchResults"></div>
+  </section>
+
+  <section class="section" id="trendingSection">
+    <h2>🔥 Trending Now</h2>
+    <div class="movie-row" id="trendingMovies"></div>
+  </section>
+
+  <section class="section">
+    <h2>🎬 Popular Movies</h2>
+    <div class="movie-row" id="popularMovies"></div>
+  </section>
+
+  <section class="section">
+    <h2>🚀 Sci-Fi & Adventure</h2>
+    <div class="movie-row" id="scifiMovies"></div>
+  </section>
+
+  <section class="section">
+  <h2>📺 Web Series</h2>
+  <div class="movie-row" id="seriesContainer"></div>
+  </section>
+
+  <section class="section">
+    <h2>❤️ My List</h2>
+    <div class="movie-row" id="myListMovies"></div>
+    <p class="empty-message" id="emptyListMessage">No movies added to My List yet.</p>
+  </section>
+
+  <section class="section">
+  <h2>🕒 Watching History</h2>
+  <div class="movie-row" id="historyMovies"></div>
+  </section>
+
+  <section class="section">
+  <h2>💳 Subscription Plans</h2>
+  <div class="subscription-container">
+
+    <div class="plan basic">
+      <h3>Basic</h3>
+      <p class="price">₹199 / month</p>
+      <ul>
+        <li>✔ 480p Quality</li>
+        <li>✔ Mobile Only</li>
+        <li>✔ 1 Screen</li>
+      </ul>
+      <button>Choose Plan</button>
+    </div>
+
+    <div class="plan standard">
+      <h3>Standard</h3>
+      <p class="price">₹499 / month</p>
+      <ul>
+        <li>✔ 1080p Full HD</li>
+        <li>✔ Mobile + Laptop</li>
+        <li>✔ 2 Screens</li>
+      </ul>
+      <button>Choose Plan</button>
+    </div>
+
+    <div class="plan premium">
+      <h3>Premium</h3>
+      <p class="price">₹799 / month</p>
+      <ul>
+        <li>✔ 4K Ultra HD</li>
+        <li>✔ All Devices</li>
+        <li>✔ 4 Screens</li>
+      </ul>
+      <button>Choose Plan</button>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 MOVIEFLIX | OTT Streaming Frontend Project | “🎥 Lights, Camera, Stream!”
+  </footer>
+
+  <div class="modal" id="movieModal">
+    <div class="modal-content">
+      <div class="modal-banner" id="modalBanner"></div>
+      <div class="modal-body">
+        <h2 id="modalTitle"></h2>
+        <p id="modalGenre"></p>
+        <p id="modalRating"></p>
+        <p id="modalDescription"></p>
+        <div class="modal-buttons">
+          <a class="modal-watch" id="modalWatchLink" href="#" target="_blank">▶ Watch Trailer</a>
+          <button class="modal-close" onclick="closeModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== LOGIN PROTECTION =====
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+
+    const loggedInUser = localStorage.getItem("loggedInUserName") || "User";
+    document.getElementById("welcomeUser").innerText = `Welcome, ${loggedInUser}`;
+
+    function logoutUser() {
+      localStorage.removeItem("isLoggedIn");
+      localStorage.removeItem("loggedInUserName");
+      window.location.href = "login.html";
+    }
+
+    // ===== MOVIE DATA =====
+    const movies = [
+      { 
+        title: "Interstellar",
+        genre: "Sci-Fi",
+        rating: "⭐ 8.7 / 10",
+        description: "...",
+        image: "https://image.tmdb.org/t/p/w500/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg",
+        trailer: "https://www.youtube.com/watch?v=zSWdZVtXT7E",
+        category: "trending"
+      },
+      { 
+        title: "Spider-Man: No Way Home",
+        genre: "Action",
+        rating: "⭐ 8.3 / 10",
+        description: "...",
+        image: "https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg",
+        trailer: "https://www.youtube.com/watch?v=JfVOs4VSpmA",
+        category: "trending"
+      },
+      {
+        title: "Avengers: Infinity War",
+        genre: "Action",
+        rating: "⭐ 8.4 / 10",
+        description: "...",
+        image: "https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg",
+        trailer: "https://www.youtube.com/watch?v=6ZfuNTqbHE8",
+        category: "popular"
+      },
+      {
+        title: "The Dark Knight",
+        genre: "Action",
+        language: "English",
+        rating: 9.0,
+        description: "Batman faces the Joker, a criminal mastermind.",
+        image: "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+        trailer: "https://www.youtube.com/watch?v=EXeTwQWrcwY",
+        category: "popular",
+        type: "movie"
+      },
+      {
+        title: "Inception",
+        genre: "Sci-Fi",
+        language: "English",
+        rating: 8.8,
+        description: "A thief enters dreams to steal secrets.",
+        image: "https://image.tmdb.org/t/p/w500/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg",
+        trailer: "https://www.youtube.com/watch?v=YoHD9XEInc0",
+        category: "trending",
+        type: "movie"
+      },
+      {
+        title: "Titanic",
+        genre: "Romance",
+        language: "English",
+        rating: 7.9,
+        description: "A love story aboard the doomed Titanic ship.",
+        image: "https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
+        trailer: "https://www.youtube.com/watch?v=kVrqfYjkTdQ",
+        category: "popular",
+        type: "movie"
+      },
+      {
+        title: "Jurassic Park",
+        genre: "Adventure",
+        language: "English",
+        rating: 8.1,
+        description: "Dinosaurs are brought back to life in a theme park.",
+        image: "https://upload.wikimedia.org/wikipedia/en/e/e7/Jurassic_Park_poster.jpg",
+        trailer: "https://www.youtube.com/watch?v=QWBKEmWWL38",
+        category: "popular",
+        type: "movie"
+      },
+      {
+        title: "The Avengers",
+        genre: "Action",
+        language: "English",
+        rating: 8.0,
+        description: "Earth’s mightiest heroes assemble to save the world.",
+        image: "https://image.tmdb.org/t/p/w500/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg",
+        trailer: "https://www.youtube.com/watch?v=eOrNdBpGMv8",
+        category: "trending",
+        type: "movie"
+      },
+      {
+        title: "Avatar: The Way of Water",
+        genre: "Adventure",
+        language: "English",
+        rating: 7.8,
+        description: "Jake Sully explores the oceans of Pandora.",
+        image: "https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg",
+        trailer: "https://www.youtube.com/watch?v=d9MyW72ELq0",
+        category: "scifi",
+        type: "movie"
+      },
+      {
+        title: "Gladiator",
+        genre: "Action",
+        language: "English",
+        rating: 8.5,
+        description: "A Roman general seeks revenge as a gladiator.",
+        image: "https://image.tmdb.org/t/p/w500/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg",
+        trailer: "https://www.youtube.com/watch?v=owK1qxDselE",
+        category: "popular",
+        type: "movie"
+      },
+      {
+        title: "The Lion King",
+        genre: "Animation",
+        language: "English",
+        rating: 8.5,
+        description: "A young lion prince returns to reclaim his kingdom.",
+        image: "https://image.tmdb.org/t/p/w500/sKCr78MXSLixwmZ8DyJLrpMsd15.jpg",
+        trailer: "https://www.youtube.com/watch?v=4sj1MT05lAA",
+        category: "trending",
+        type: "movie"
+      },
+      {
+        title: "Frozen",
+        genre: "Animation",
+        language: "English",
+        rating: 7.4,
+        description: "A princess sets out to find her sister with icy powers.",
+        image: "https://image.tmdb.org/t/p/w500/mbPrrbt8bSLcHSBCHnRclPlMZPl.jpg",
+        trailer: "https://www.youtube.com/watch?v=TbQm5doF_Uc",
+        category: "trending",
+        type: "movie"
+      },
+      {
+        title: "Doctor Strange in the Multiverse of Madness",
+        genre: "Sci-Fi",
+        language: "English",
+        rating: 7.0,
+        description: "Doctor Strange travels through alternate realities.",
+        image: "https://image.tmdb.org/t/p/w500/9Gtg2DzBhmYamXBS1hKAhiwbBKS.jpg",
+        trailer: "https://www.youtube.com/watch?v=aWzlQ2N6qqg",
+        category: "scifi",
+        type: "movie"
+      },
+      {
+        title: "Iron Man",
+        genre: "Action",
+        rating: "⭐ 7.9 / 10",
+        description: "...",
+        image: "https://image.tmdb.org/t/p/w500/78lPtwv72eTNqFW9COBYI0dWDJa.jpg",
+        trailer: "https://www.youtube.com/watch?v=8hYlB38asDY",
+        category: "popular"
+      },
+      {
+        title: "Doctor Strange",
+        genre: "Sci-Fi",
+        rating: "⭐ 7.5 / 10",
+        description: "...",
+        image: "https://image.tmdb.org/t/p/w500/uGBVj3bEbCoZbDjjl9wTxcygko1.jpg",
+        trailer: "https://www.youtube.com/watch?v=HSzx-zryEgM",
+        category: "scifi"
+      },
+      {
+        title: "Thor: Ragnarok",
+        genre: "Adventure",
+        rating: "⭐ 7.9 / 10",
+        description: "...",
+        image: "https://image.tmdb.org/t/p/w500/rzRwTcFvttcN1ZpX2xv4j3tSdJu.jpg",
+        trailer: "https://www.youtube.com/watch?v=ue80QwXMRHg",
+        category: "scifi"
+      },
+      {
+        title: "The Dark Knight",
+        genre: "Action",
+        rating: "⭐ 9.0 / 10",
+        description: "...",
+        image: "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+        trailer: "https://www.youtube.com/watch?v=EXeTwQWrcwY",
+        category: "popular"
+      },
+      {
+        title: "Inception",
+        genre: "Thriller",
+        rating: "⭐ 8.8 / 10",
+        description: "...",
+        image: "https://image.tmdb.org/t/p/w500/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg",
+        trailer: "https://www.youtube.com/watch?v=YoHD9XEInc0",
+        category: "trending"
+      },
+      {
+        title: "Joker",
+        genre: "Drama",
+        language: "English",
+        rating: 8.4,
+        description: "A man becomes Gotham's villain.",
+        image: "https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg",
+        trailer: "https://www.youtube.com/watch?v=zAGVQLHvwOY",
+        category: "popular",
+        type: "movie"
+      },
+      {
+        title: "Avengers:Endgame",
+        genre: "Action",
+        language: "English",
+        rating: 8.5,
+        description: "Final battle vs Thanos.",
+        image: "https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg",
+        trailer: "https://www.youtube.com/watch?v=TcMBFSGVi1c",
+        category: "popular",
+        type: "movie"
+      },
+      {
+        title: "The Martian",
+        genre: "Sci-Fi",
+        language: "English",
+        rating: 8.0,
+        description: "Man survives on Mars.",
+        image: "https://image.tmdb.org/t/p/w500/5BHuvQ6p9kfc091Z8RiFNhCwL4b.jpg",
+        trailer: "https://www.youtube.com/watch?v=ej3ioOneTy8",
+        category: "scifi",
+        type: "movie"
+      },
+      {
+        title: "The Hangover",
+        genre: "Comedy",
+        language: "English",
+        rating: 7.7,
+        description: "Wild bachelor party chaos.",
+        image: "https://image.tmdb.org/t/p/w500/uluhlXubGu1VxU63X9VHCLWDAYP.jpg",
+        trailer: "https://www.youtube.com/watch?v=tcdUhdOlz9M",
+        category: "trending",
+        type: "movie"
+      },
+      {
+        title: "Parasite",
+        genre: "Drama",
+        language: "Korean",
+        rating: 8.6,
+        description: "Class divide story.",
+        image: "https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+        trailer: "https://www.youtube.com/watch?v=5xH0HfJHsaY",
+        category: "popular",
+        type: "movie"
+      },
+      {
+        title: "Avatar",
+        genre: "Adventure",
+        language: "English",
+        rating: 7.9,
+        description: "Alien world exploration.",
+        image: "https://image.tmdb.org/t/p/w500/jRXYjXNq0Cs2TcJjLkki24MLp7u.jpg",
+        trailer: "https://www.youtube.com/watch?v=5PSNL1qE6VY",
+        category: "scifi",
+        type: "movie"
+      },
+      {
+        title: "Dangal",
+        genre: "Drama",
+        language: "Hindi",
+        rating: 8.4,
+        description: "Wrestling story.",
+        image: "https://image.tmdb.org/t/p/w500/iaiy3tg9QVkDpObm1IGqmbC9A5C.jpg",
+        trailer: "https://www.youtube.com/watch?v=x_7YlGv9u1g",
+        category: "popular",
+        type: "movie"
+      },
+      {
+        title: "3 Idiots",
+        genre: "Comedy",
+        language: "Hindi",
+        rating: 8.4,
+        description: "Three engineering students navigate life, friendship and pressure.",
+        image: "https://image.tmdb.org/t/p/w500/66A9MqXOyVFCssoloscw79z8Tew.jpg",
+        trailer: "https://www.youtube.com/watch?v=K0eDlFX9GMc",
+        category: "popular",
+        type: "movie"
+      },
+      {
+        title: "PK",
+        genre: "Comedy",
+        language: "Hindi",
+        rating: 8.1,
+        description: "An alien questions human beliefs and religion.",
+        image: "https://image.tmdb.org/t/p/w500/9PbtCo5IIkd26WPQfZUpPyn6fTz.jpg",
+        trailer: "https://www.youtube.com/watch?v=SOXWc32k4zA",
+        category: "trending",
+        type: "movie"
+      },
+      {
+        title: "War",
+        genre: "Action",
+        language: "Hindi",
+        rating: 7.5,
+        description: "Two elite soldiers face off in a high-stakes mission.",
+        image: "https://image.tmdb.org/t/p/w500/8j58iEBw9pOXFD2L0nt0ZXeHviB.jpg",
+        trailer: "https://www.youtube.com/watch?v=tQ0mzXRk-oM",
+        category: "popular",
+        type: "movie"
+      },
+      {
+        title: "Stranger Things",
+        genre: "Sci-Fi",
+        language: "English",
+        rating: 8.7,
+        description: "Supernatural mystery.",
+        image: "https://image.tmdb.org/t/p/w500/x2LSRK2Cm7MZhjluni1msVJ3wDF.jpg",
+        trailer: "https://www.youtube.com/watch?v=b9EkMc79ZSU",
+        category: "series",
+        type: "series",
+        episodes: ["Episode 1", "Episode 2", "Episode 3"]
+      },
+      {
+        title: "Money Heist",
+        genre: "Thriller",
+        language: "English",
+        rating: 8.3,
+        description: "A mastermind leads a massive heist on Spain’s Royal Mint.",
+        image: "https://image.tmdb.org/t/p/w500/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg",
+        trailer: "https://www.youtube.com/watch?v=_InqQJRqGW4",
+        category: "series",
+        type: "series",
+        episodes: ["S1 E1", "S1 E2", "S1 E3", "S1 E4"]
+      },
+      {
+        title: "Breaking Bad",
+        genre: "Drama",
+        language: "English",
+        rating: 9.5,
+        description: "A chemistry teacher turns into a drug kingpin.",
+        image: "https://image.tmdb.org/t/p/w500/ggFHVNu6YYI5L9pCfOacjizRGt.jpg",
+        trailer: "https://www.youtube.com/watch?v=HhesaQXLuRY",
+        category: "series",
+        type: "series",
+        episodes: ["S1 E1", "S1 E2", "S1 E3"]
+      },
+      {
+        title: "Mirzapur",
+        genre: "Action",
+        language: "Hindi",
+        rating: 8.4,
+        description: "Crime, power and revenge in a lawless city.",
+        image: "https://image.tmdb.org/t/p/w500/7WUHnWGx5OO145IRxPDUkQSh4C7.jpg",
+        trailer: "https://www.youtube.com/watch?v=ZNeGF-PvRHY",
+        category: "series",
+        type: "series",
+        episodes: ["S1 E1", "S1 E2", "S1 E3"]
+      },
+      {
+        title: "Attack on Titan",
+        genre: "Action",
+        language: "Japanese",
+        rating: 9.0,
+        description: "Humans fight giant Titans to survive.",
+        image: "https://image.tmdb.org/t/p/w500/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg",
+        trailer: "https://www.youtube.com/watch?v=MGRm4IzK1SQ",
+        category: "series",
+        type: "series",
+        episodes: ["Ep 1", "Ep 2", "Ep 3", "Ep 4"]
+      },
+      {
+        title: "Death Note",
+        genre: "Thriller",
+        language: "Japanese",
+        rating: 9.0,
+        description: "A notebook that can kill anyone creates chaos.",
+        image: "https://image.tmdb.org/t/p/w500/8RW2runSEc34IwKN2D1aPcJd2UL.jpg",
+        trailer: "https://www.youtube.com/watch?v=NlJZ-YgAt-c",
+        category: "series",
+        type: "series",
+        episodes: ["Ep 1", "Ep 2", "Ep 3"]
+      },
+      {
+        title: "Demon Slayer",
+        genre: "Adventure",
+        language: "Japanese",
+        rating: 8.7,
+        description: "A boy becomes a demon slayer to save his sister.",
+        image: "https://image.tmdb.org/t/p/w500/xUfRZu2mi8jH6SzQEJGP6tjBuYj.jpg",
+        trailer: "https://www.youtube.com/watch?v=VQGCKyvzIM4",
+        category: "series",
+        type: "series",
+        episodes: ["Ep 1", "Ep 2", "Ep 3", "Ep 4"]
+      },
+      
+    ];
+
+    const trendingContainer = document.getElementById("trendingMovies");
+    const popularContainer = document.getElementById("popularMovies");
+    const scifiContainer = document.getElementById("scifiMovies");
+    const searchResultsContainer = document.getElementById("searchResults");
+    const myListContainer = document.getElementById("myListMovies");
+    const emptyListMessage = document.getElementById("emptyListMessage");
+
+    const searchInput = document.getElementById("searchInput");
+    const genreFilter = document.getElementById("genreFilter");
+    const historyContainer = document.getElementById("historyMovies");
+    const seriesContainer = document.getElementById("seriesContainer");
+
+    let watchHistory = JSON.parse(localStorage.getItem("history")) || [];
+    let userRatings = JSON.parse(localStorage.getItem("ratings")) || {};
+
+    let myList = JSON.parse(localStorage.getItem("myList")) || [];
+
+    function createMovieCard(movie, index = 0) {
+      const card = document.createElement("div");
+      card.classList.add("movie-card");
+      card.style.animationDelay = `${index * 0.08}s`;
+
+      const inList = myList.includes(movie.title);
+
+      card.innerHTML += `
+       <div style="padding:10px;">
+       Episodes here
+       </div>
+       `;
+
+       card.innerHTML = `
+        <img src="${movie.image}">
+        `;
+
+      card.innerHTML = `
+        <img src="${movie.image}" alt="${movie.title}"
+        onerror="this.onerror=null;this.src='https://placehold.co/300x450?text=No+Image'">
+        <div class="movie-overlay">
+          <div class="movie-details">
+            <div class="movie-title">${movie.title}</div>
+            <div class="movie-meta">${movie.genre} • ${movie.language}</div>
+            <div class="movie-rating">${movie.rating}</div>
+            <div class="movie-actions">
+              <button class="watch-btn">▶ Watch</button>
+              <button class="list-btn">${inList ? "✓ Added" : "+ My List"}</button>
+            <div>⭐ Your Rating: ${userRatings[movie.title] || "Not Rated"}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      card.querySelector(".watch-btn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        openMovie(movie.title);
+      });
+
+      card.querySelector(".list-btn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleMyList(movie.title);
+      });
+
+      card.addEventListener("click", () => openMovie(movie.title));
+
+      return card;
+    }
+
+    function renderSections() {
+      trendingContainer.innerHTML = "";
+      popularContainer.innerHTML = "";
+      scifiContainer.innerHTML = "";
+
+      const trending = movies.filter(m => m.category === "trending");
+      const popular = movies.filter(m => m.category === "popular");
+      const scifi = movies.filter(m => m.category === "scifi");
+
+      trending.forEach((movie, index) => trendingContainer.appendChild(createMovieCard(movie, index)));
+      popular.forEach((movie, index) => popularContainer.appendChild(createMovieCard(movie, index)));
+      scifi.forEach((movie, index) => scifiContainer.appendChild(createMovieCard(movie, index)));
+
+      renderMyList();
+      renderSearchResults(movies);
+      renderHistory();
+      renderSeries();
+    }
+
+    function renderSearchResults(movieList) {
+      searchResultsContainer.innerHTML = "";
+
+      movieList.forEach((movie, index) => {
+        searchResultsContainer.appendChild(createMovieCard(movie, index));
+      });
+
+      if (movieList.length === 0) {
+        searchResultsContainer.innerHTML = `
+          <div style="grid-column: 1/-1; text-align:center; color:#9ca3af; padding:30px;">
+            No movies found.
+          </div>
+        `;
+      }
+    }
+
+    function filterMovies() {
+      const searchText = searchInput.value.toLowerCase().trim();
+      const selectedGenre = genreFilter.value;
+
+      const filtered = movies.filter(movie => {
+        const matchesSearch =
+          movie.title.toLowerCase().includes(searchText) ||
+          movie.genre.toLowerCase().includes(searchText);
+
+        const matchesGenre =
+          selectedGenre === "All" || movie.genre === selectedGenre;
+
+        return matchesSearch && matchesGenre;
+      });
+
+      renderSearchResults(filtered);
+    }
+
+    function openMovie(title) {
+      const movie = movies.find(m => m.title === title);
+      if (!movie) return;
+
+      document.getElementById("modalTitle").innerText = movie.title;
+      document.getElementById("modalGenre").innerHTML = `<strong>Genre:</strong> ${movie.genre}`;
+      document.getElementById("modalRating").innerHTML = `<strong>Rating:</strong> ${movie.rating}`;
+      document.getElementById("modalDescription").innerText = movie.description;
+      document.getElementById("modalBanner").style.backgroundImage = `url('${movie.image}')`;
+      document.getElementById("modalWatchLink").href = movie.trailer;
+
+      document.getElementById("movieModal").style.display = "flex";
+
+    if (!watchHistory.includes(title)) {
+     watchHistory.unshift(title);
+    }
+    localStorage.setItem("history", JSON.stringify(watchHistory));
+    renderHistory();
+    }
+    function renderHistory() {
+    historyContainer.innerHTML = "";
+
+    const historyMovies = movies.filter(m => watchHistory.includes(m.title));
+
+    historyMovies.forEach((movie, index) => {
+    historyContainer.appendChild(createMovieCard(movie, index));
+    });
+    }
+
+    function renderSeries() {
+    seriesContainer.innerHTML = "";
+
+    const series = movies.filter(m => m.type === "series");
+
+    series.forEach((s, index) => {
+
+    const wrapper = document.createElement("div");
+
+    // Movie Card
+    const card = createMovieCard(s, index);
+
+    // Episode container
+    const epContainer = document.createElement("div");
+    epContainer.style.padding = "10px";
+
+    const title = document.createElement("strong");
+    title.innerText = "Episodes:";
+    epContainer.appendChild(title);
+
+    epContainer.appendChild(document.createElement("br"));
+
+    s.episodes.forEach(ep => {
+      const btn = document.createElement("button");
+      btn.innerText = ep;
+      btn.classList.add("episode-btn");
+
+      // 👉 Open trailer when clicked
+      btn.onclick = () => {
+        window.open(s.trailer, "_blank");
+      };
+
+      epContainer.appendChild(btn);
+    });
+
+    wrapper.appendChild(card);
+    wrapper.appendChild(epContainer);
+
+    seriesContainer.appendChild(wrapper);
+    });
+    }
+
+    function openMovieByTitle(title) {
+      openMovie(title);
+    }
+
+    function closeModal() {
+      document.getElementById("movieModal").style.display = "none";
+    }
+
+    function toggleMyList(title) {
+      if (myList.includes(title)) {
+        myList = myList.filter(item => item !== title);
+      } else {
+        myList.push(title);
+      }
+
+      localStorage.setItem("myList", JSON.stringify(myList));
+      renderSections();
+      filterMovies();
+    }
+
+    function renderMyList() {
+      myListContainer.innerHTML = "";
+
+      const myListMovies = movies.filter(movie => myList.includes(movie.title));
+
+      if (myListMovies.length === 0) {
+        emptyListMessage.style.display = "block";
+      } else {
+        emptyListMessage.style.display = "none";
+        myListMovies.forEach((movie, index) => {
+          myListContainer.appendChild(createMovieCard(movie, index));
+        });
+      }
+    }
+
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+    }
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll(".hero-slide");
+
+    function autoHeroSlider() {
+      slides.forEach(slide => slide.classList.remove("active"));
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add("active");
+    }
+
+    setInterval(autoHeroSlider, 4000);
+
+    window.addEventListener("scroll", () => {
+      const navbar = document.getElementById("navbar");
+      if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+    });
+
+    window.addEventListener("click", (e) => {
+      if (e.target === document.getElementById("movieModal")) {
+        closeModal();
+      }
+    });
+
+    searchInput.addEventListener("input", filterMovies);
+    genreFilter.addEventListener("change", filterMovies);
+
+    renderSections();
+  </script>
+
+</body>
+</html>
